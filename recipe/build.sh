@@ -31,6 +31,3 @@ make install -j$CPU_COUNT
 # Make sure no static libraries slipped into the package.
 test ! -f $PREFIX/lib/libjpeg.a
 test ! -f $PREFIX/lib/libturbojpeg.a
-
-# We can remove this when we start using the new conda-build.
-find $PREFIX -name '*.la' -delete

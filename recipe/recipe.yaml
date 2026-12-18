@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  version: "3.2.2"
+
+package:
+  name: libjpeg-turbo
+  version: ${{ version }}
+
+source:
+  url: https://github.com/libjpeg-turbo/libjpeg-turbo/archive/${{ version }}.tar.gz
+  sha256: 4472c52069c5e42ceb073ecf56cfb88c832227c7e04a6d2b53fe32cd47c7e4d9
+
+build:
+  number: 1
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - cmake
+    - make
+    - yasm
+  run_constraints:
+    - jpeg <0.0.0a
+  run_exports:
+    - ${{ pin_subpackage('libjpeg-turbo', upper_bound='x') }}
+
+tests:
+  - files:
+      recipe:
+        - testorig.jpg
+    script:
+      - djpeg -dct int -ppm -outfile testout.ppm testorig.jpg
+  - package_contents:
+      include:
+        - jpeglib.h
+        - turbojpeg.h
+      bin:
+        - cjpeg
+        - djpeg
+        - jpegtran
+
+about:
+  homepage: https://libjpeg-turbo.org/
+  license: IJG AND BSD-3-Clause AND Zlib
+  license_file: LICENSE.md
+  summary: IJG JPEG compliant runtime library with SIMD and other optimizations
+  repository: https://github.com/libjpeg-turbo/libjpeg-turbo
+
+extra:
+  recipe-maintainers:
+    - valgur
+    - sdvillal
+    - carlodri
+    - hmaarrfk

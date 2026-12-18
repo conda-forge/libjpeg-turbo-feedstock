@@ -3,7 +3,7 @@ About libjpeg-turbo-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/libjpeg-turbo-feedstock/blob/main/LICENSE.txt)
 
-Home: http://www.libjpeg-turbo.org/
+Home: https://libjpeg-turbo.org/
 
 Package license: IJG AND BSD-3-Clause AND Zlib
 
