@@ -32,5 +32,5 @@ make install -j$CPU_COUNT
 test ! -f $PREFIX/lib/libjpeg.a
 test ! -f $PREFIX/lib/libturbojpeg.a
 
-# We can remove this when we start using the new conda-build.
+# Remove libtool archives.
 find $PREFIX -name '*.la' -delete
